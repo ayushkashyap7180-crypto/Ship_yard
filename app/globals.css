@@ -1,49 +1,351 @@
+
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap");
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-html {
-  height: 100%;
-}
-
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
-
-body {
-  min-height: 100%;
-  display: flex;
-  flex-direction: column;
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  --background: #f7f8fc;
+  --foreground: #172033;
+  --muted: #737d91;
+  --primary: #635bff;
+  --surface: #ffffff;
+  --border: #e8eaf1;
 }
 
 * {
   box-sizing: border-box;
-  padding: 0;
   margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: "DM Sans", sans-serif;
 }
 
 a {
-  color: inherit;
   text-decoration: none;
+  color: inherit;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
+.container {
+  width: min(1180px, 92%);
+  margin: 0 auto;
+  padding: 40px 0;
+}
+
+/* Hero section */
+
+.hero {
+  background: linear-gradient(120deg, #191d3d, #4840a5);
+  color: white;
+  padding: 75px 55px;
+  border-radius: 24px;
+  margin-bottom: 65px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-label {
+  color: #bcb9ff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.hero-title {
+  font-family: "Outfit", sans-serif;
+  font-size: clamp(36px, 6vw, 65px);
+  margin: 18px 0;
+  font-weight: 800;
+}
+
+.hero-title span {
+  color: #aaa5ff;
+}
+
+.hero-sub {
+  color: #d4d4e8;
+  max-width: 550px;
+  line-height: 1.8;
+  font-size: 16px;
+}
+
+/* Product heading */
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 25px;
+  gap: 15px;
+}
+
+.section-label {
+  font-size: 11px;
+  color: var(--primary);
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.section-title {
+  font-family: "Outfit", sans-serif;
+  font-size: 32px;
+  margin-top: 6px;
+}
+
+.section-count {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* Responsive product grid */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 24px;
+}
+
+/* Product card */
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+  transition: transform 0.25s, box-shadow 0.25s;
+  display: block;
+}
+
+.card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 16px 35px rgba(31, 39, 76, 0.1);
+}
+
+.card-art {
+  height: 210px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.card-emoji {
+  font-size: 85px;
+  transition: transform 0.3s;
+}
+
+.card:hover .card-emoji {
+  transform: scale(1.15) rotate(-5deg);
+}
+
+.card-body {
+  padding: 22px;
+}
+
+.card-category {
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.3px;
+}
+
+.card-name {
+  font-family: "Outfit", sans-serif;
+  font-size: 22px;
+  margin: 10px 0;
+}
+
+.card-tagline {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+  min-height: 42px;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 22px;
+}
+
+.card-price {
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.view-link {
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Product detail page */
+
+.back-link {
+  display: inline-block;
+  color: var(--primary);
+  font-weight: 700;
+  margin-bottom: 30px;
+}
+
+.detail {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: white;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.detail-art {
+  min-height: 480px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.detail-emoji {
+  font-size: 150px;
+}
+
+.detail-body {
+  padding: 55px 45px;
+}
+
+.detail-name {
+  font-family: "Outfit", sans-serif;
+  font-size: 42px;
+  margin: 15px 0 8px;
+}
+
+.detail-tagline {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.detail-price {
+  display: block;
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--primary);
+  margin: 25px 0;
+}
+
+.detail-desc {
+  line-height: 1.9;
+  color: #626d80;
+}
+
+.detail-specs-title {
+  font-size: 18px;
+  margin: 28px 0 15px;
+}
+
+.detail-specs {
+  list-style: none;
+  display: grid;
+  gap: 12px;
+}
+
+.detail-specs li::before {
+  content: "✓";
+  color: #16a36a;
+  font-weight: 800;
+  margin-right: 12px;
+}
+
+.back-button {
+  display: inline-block;
+  background: var(--primary);
+  color: white;
+  padding: 13px 22px;
+  border-radius: 9px;
+  margin-top: 30px;
+  font-weight: 700;
+  transition: background 0.2s;
+}
+
+.back-button:hover {
+  background: #4840d8;
+}
+
+/* 404 page */
+
+.notfound {
+  min-height: 65vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.notfound-icon {
+  font-size: 65px;
+  margin-bottom: 20px;
+}
+
+.notfound-title {
+  font-family: "Outfit", sans-serif;
+  font-size: 40px;
+  margin-bottom: 12px;
+}
+
+.notfound-sub {
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+/* Footer */
+
+.footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 70px;
+  padding: 25px 0;
+  border-top: 1px solid var(--border);
+}
+
+/* Mobile responsive layout */
+
+@media (max-width: 700px) {
+  .hero {
+    padding: 45px 25px;
+  }
+
+  .hero-title {
+    font-size: 38px;
+  }
+
+  .section-title {
+    font-size: 26px;
+  }
+
+  .detail {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-art {
+    min-height: 280px;
+  }
+
+  .detail-body {
+    padding: 30px 25px;
+  }
+
+  .detail-name {
+    font-size: 32px;
+  }
+
+  .detail-emoji {
+    font-size: 110px;
   }
 }
